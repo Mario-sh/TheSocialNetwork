@@ -446,7 +446,7 @@
             // Affiche la photo si elle existe
             if (user.photo) {
                 const avatar = document.getElementById('profile-avatar');
-                avatar.innerHTML = `<img src="../../${user.photo}" alt="avatar" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
+                avatar.innerHTML = `<img src="../../${echapper(user.photo)}" alt="avatar" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
             }
         }
 
@@ -486,7 +486,7 @@
                 document.getElementById('profile-name').textContent = prenom + ' ' + nom;
                 if (result.photo) {
                     const avatar = document.getElementById('profile-avatar');
-                    avatar.innerHTML = `<img src="../../${result.photo}" alt="avatar" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
+                    avatar.innerHTML = `<img src="../../${echapper(result.photo)}" alt="avatar" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
                 }
             } else {
                 afficherMessage('msg-infos', result.message || 'Erreur', 'error');

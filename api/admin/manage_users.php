@@ -4,6 +4,7 @@ header('Access-Control-Allow-Origin: *');
 
 require_once '../config.php';
 require_once '../auth_check.php';
+exiger_role(['administrateur', 'moderateur']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     // Liste tous les utilisateurs
@@ -23,6 +24,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
         // Seulement l'administrateur peut changer les rôles
         if ($user_actuel['role'] !== 'administrateur') {
             echo json_encode(['success' => false, 'message' => 'Non autorisé']);
+            exit;
+        }
+        if (!in_array($donnees['role'] ?? '', ['utilisateur', 'moderateur', 'administrateur'], true)) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'message' => 'Rôle invalide']);
             exit;
         }
         $pdo->prepare("UPDATE utilisateurs SET role = ? WHERE id = ?")

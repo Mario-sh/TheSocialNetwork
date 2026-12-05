@@ -43,13 +43,16 @@ if (empty($token)) {
 // ── Étape 2 : Vérifier le token dans la base de données ──────
 // On cherche un utilisateur qui a ce token dans la table utilisateurs
 
+// En base, on ne garde que l'empreinte SHA-256 du jeton (comme pour un mot de passe),
+// et un jeton n'est valable que jusqu'à token_expire.
 $stmt = $pdo->prepare("
     SELECT id, nom, prenom, email, role, photo
     FROM utilisateurs
     WHERE token_auth = ?
+    AND token_expire > NOW()
     AND actif = 1
 ");
-$stmt->execute([$token]);
+$stmt->execute([hash('sha256', $token)]);
 $user_actuel = $stmt->fetch();
 
 // Si aucun utilisateur trouvé → token invalide ou expiré
@@ -65,5 +68,17 @@ if (!$user_actuel) {
 // Les autres fichiers peuvent l'utiliser directement
 
 $user_id = $user_actuel['id'];
+
+// ── Contrôle des droits ──────────────────────────────────────
+// À appeler en haut des routes réservées, ex. exiger_role(['administrateur', 'moderateur']).
+// Le contrôle se fait ici, côté serveur : masquer un bouton dans l'interface ne suffit pas.
+function exiger_role(array $roles_autorises) {
+    global $user_actuel;
+    if (!in_array($user_actuel['role'], $roles_autorises, true)) {
+        http_response_code(403);
+        echo json_encode(['success' => false, 'message' => 'Accès refusé']);
+        exit;
+    }
+}
 
 //Succès Le fichier qui a importé auth_check.php peut maintenant continuer

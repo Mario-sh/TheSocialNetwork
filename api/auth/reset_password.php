@@ -40,9 +40,10 @@ $stmt = $pdo->prepare("
     SELECT id
     FROM utilisateurs
     WHERE token_reset = ?
+    AND token_reset_expire > NOW()
     AND actif = 1
 ");
-$stmt->execute([$token]);
+$stmt->execute([hash('sha256', $token)]);
 $user = $stmt->fetch();
 
 // Si aucun utilisateur trouvé → token invalide ou déjà utilisé
@@ -50,7 +51,7 @@ if (!$user) {
     http_response_code(400);
     echo json_encode([
         'success' => false,
-        'message' => 'Lien invalide ou déjà utilisé'
+        'message' => 'Lien invalide, expiré ou déjà utilisé'
     ]);
     exit;
 }
@@ -62,8 +63,11 @@ $mdp_hash = password_hash($mdp_nouveau, PASSWORD_BCRYPT);
 // On vide token_reset pour que le lien ne puisse pas être réutilisé
 $stmt = $pdo->prepare("
     UPDATE utilisateurs
-    SET mot_de_passe = ?,
-        token_reset  = NULL
+    SET mot_de_passe       = ?,
+        token_reset        = NULL,
+        token_reset_expire = NULL,
+        token_auth         = NULL,
+        token_expire       = NULL
     WHERE id = ?
 ");
 $stmt->execute([$mdp_hash, $user['id']]);

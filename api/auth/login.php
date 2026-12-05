@@ -66,12 +66,13 @@ $token = bin2hex(random_bytes(32));
 // ── Étape 6 : Stocker le token dans la BDD ───────────────────
 // On sauvegarde le token dans la colonne token_auth de l'utilisateur
 // Comme ça auth_check.php peut le retrouver à chaque requête
+// Le navigateur reçoit le jeton ; la base n'en garde que l'empreinte, valable 24 h
 $stmt = $pdo->prepare("
     UPDATE utilisateurs
-    SET token_auth = ?
+    SET token_auth = ?, token_expire = DATE_ADD(NOW(), INTERVAL 24 HOUR)
     WHERE id = ?
 ");
-$stmt->execute([$token, $user['id']]);
+$stmt->execute([hash('sha256', $token), $user['id']]);
 
 // ── Étape 7 : Retourner la réponse au JavaScript ─────────────
 http_response_code(200);

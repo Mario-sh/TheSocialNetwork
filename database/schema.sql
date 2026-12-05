@@ -13,7 +13,9 @@ CREATE TABLE IF NOT EXISTS utilisateurs (
     bio         TEXT,
     role        ENUM('utilisateur', 'moderateur', 'administrateur') DEFAULT 'utilisateur',
     token_auth  VARCHAR(255) DEFAULT NULL,
+    token_expire DATETIME DEFAULT NULL,
     token_reset VARCHAR(255) DEFAULT NULL,
+    token_reset_expire DATETIME DEFAULT NULL,
     actif       TINYINT(1) DEFAULT 1,
     cree_le     TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     mis_a_jour  TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP

@@ -115,6 +115,7 @@ Ouvrir XAMPP Control Panel et démarrer **Apache** et **MySQL**.
 - Ouvrir http://localhost/phpmyadmin
 - Créer une base de données nommée `reseau_social`
 - Importer le fichier `database/schema.sql`
+- Base déjà créée avant la mise à jour de sécurité ? Importer aussi `database/migration_securite.sql` (une seule fois)
 
 **5. Configurer config.php**
 ```bash
@@ -191,7 +192,10 @@ Le module de chat utilise `setInterval` toutes les **3 secondes** pour interroge
 
 - **Requêtes préparées PDO** — protection contre les injections SQL
 - **`password_hash()` / `password_verify()`** — mots de passe jamais stockés en clair
-- **Tokens d'authentification** — génération avec `bin2hex(random_bytes(32))`
+- **Tokens d'authentification** — génération avec `bin2hex(random_bytes(32))`, seule leur empreinte SHA-256 est stockée en base, valables 24 h
+- **Lien de réinitialisation** — valable 1 heure, utilisable une seule fois
+- **Contrôle des rôles côté serveur** — les routes d'administration refusent (403) tout compte qui n'est ni administrateur ni modérateur
+- **Échappement à l'affichage** — posts, commentaires, messages et noms passent par `echapper()` avant d'être insérés dans la page (protection XSS)
 - **Validation des entrées** — vérification côté PHP avant toute insertion en BDD
 - **Headers CORS** — configurés sur toutes les routes API
 
