@@ -415,7 +415,7 @@
 
             if (result.success && result.utilisateurs.length > 0) {
                 liste.innerHTML = result.utilisateurs.map(u => {
-                    const initiale = u.prenom.charAt(0).toUpperCase();
+                    const initiale = echapper(u.prenom.charAt(0).toUpperCase());
                     let bouton = '';
 
                     if (u.statut === 'accepte') {
@@ -429,7 +429,7 @@
                     return `
                 <div class="user-card">
                     <div class="user-avatar">${initiale}</div>
-                    <div class="user-name">${u.prenom} ${u.nom}</div>
+                    <div class="user-name">${echapper(u.prenom)} ${echapper(u.nom)}</div>
                     ${bouton}
                 </div>`;
                 }).join('');
@@ -445,11 +445,11 @@
 
             if (result.success && result.amis.length > 0) {
                 liste.innerHTML = result.amis.map(u => {
-                    const initiale = u.prenom.charAt(0).toUpperCase();
+                    const initiale = echapper(u.prenom.charAt(0).toUpperCase());
                     return `
                 <div class="user-card">
                     <div class="user-avatar">${initiale}</div>
-                    <div class="user-name">${u.prenom} ${u.nom}</div>
+                    <div class="user-name">${echapper(u.prenom)} ${echapper(u.nom)}</div>
                     <div class="btn-ami">Ami</div>
                 </div>`;
                 }).join('');
@@ -468,12 +468,12 @@
                 section.style.display = 'block';
 
                 liste.innerHTML = result.invitations.map(inv => {
-                    const initiale = inv.prenom.charAt(0).toUpperCase();
+                    const initiale = echapper(inv.prenom.charAt(0).toUpperCase());
                     return `
                 <div class="invitation-card" id="inv-${inv.invitation_id}">
                     <div class="user-avatar" style="width:48px;height:48px;font-size:18px">${initiale}</div>
                     <div class="invitation-info">
-                        <div class="invitation-name">${inv.prenom} ${inv.nom}</div>
+                        <div class="invitation-name">${echapper(inv.prenom)} ${echapper(inv.nom)}</div>
                         <div class="invitation-text">vous a envoyé une invitation</div>
                     </div>
                     <div class="invitation-actions">

@@ -4,6 +4,7 @@ header('Access-Control-Allow-Origin: *');
 
 require_once '../config.php';
 require_once '../auth_check.php';
+exiger_role(['administrateur', 'moderateur']);
 
 // Compter chaque table
 $nb_users = $pdo->query("SELECT COUNT(*) FROM utilisateurs")->fetchColumn();

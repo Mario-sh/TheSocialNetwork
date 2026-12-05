@@ -472,8 +472,8 @@
                 // Remplir le tableau des derniers utilisateurs
                 document.getElementById('table-users').innerHTML = result.stats.derniers_users.map(u => `
                 <tr>
-                    <td>${u.prenom} ${u.nom}</td>
-                    <td>${u.email}</td>
+                    <td>${echapper(u.prenom)} ${echapper(u.nom)}</td>
+                    <td>${echapper(u.email)}</td>
                     <td><span class="badge badge-${u.role === 'administrateur' ? 'admin' : u.role === 'moderateur' ? 'modo' : 'user'}">${u.role}</span></td>
                     <td>${formaterDate(u.cree_le)}</td>
                 </tr>
@@ -482,8 +482,8 @@
                 // Remplir le tableau des derniers articles
                 document.getElementById('table-posts').innerHTML = result.stats.derniers_posts.map(p => `
                 <tr>
-                    <td>${p.prenom} ${p.nom}</td>
-                    <td>${p.contenu.substring(0, 60)}${p.contenu.length > 60 ? '...' : ''}</td>
+                    <td>${echapper(p.prenom)} ${echapper(p.nom)}</td>
+                    <td>${echapper(p.contenu.substring(0, 60))}${p.contenu.length > 60 ? '...' : ''}</td>
                     <td>${formaterDate(p.cree_le)}</td>
                 </tr>
             `).join('');

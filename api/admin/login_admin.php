@@ -32,8 +32,8 @@ if (!$user || !password_verify($mot_de_passe, $user['mot_de_passe'])) {
 
 // Génère un token
 $token = bin2hex(random_bytes(32));
-$pdo->prepare("UPDATE utilisateurs SET token_auth = ? WHERE id = ?")
-    ->execute([$token, $user['id']]);
+$pdo->prepare("UPDATE utilisateurs SET token_auth = ?, token_expire = DATE_ADD(NOW(), INTERVAL 24 HOUR) WHERE id = ?")
+    ->execute([hash('sha256', $token), $user['id']]);
 
 echo json_encode([
     'success' => true,

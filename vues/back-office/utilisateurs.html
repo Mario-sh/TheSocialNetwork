@@ -516,7 +516,7 @@
             const isAdmin = user.role === 'administrateur';
 
             tbody.innerHTML = users.map(u => {
-                const initiale = u.prenom.charAt(0).toUpperCase();
+                const initiale = echapper(u.prenom.charAt(0).toUpperCase());
                 const badgeClass = u.role === 'administrateur' ? 'badge-admin' : u.role === 'moderateur' ? 'badge-modo' : 'badge-user';
 
                 const btnRole = isAdmin && u.id !== user.id ? `
@@ -535,8 +535,8 @@
                     <div class="user-cell">
                         <div class="user-avatar">${initiale}</div>
                         <div>
-                            <div class="user-name">${u.prenom} ${u.nom}</div>
-                            <div class="user-email">${u.email}</div>
+                            <div class="user-name">${echapper(u.prenom)} ${echapper(u.nom)}</div>
+                            <div class="user-email">${echapper(u.email)}</div>
                         </div>
                     </div>
                 </td>

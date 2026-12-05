@@ -121,3 +121,22 @@ function afficherNotification(message, type = 'success') {
     document.body.appendChild(notif);
     setTimeout(() => notif.remove(), 3000);
 }
+
+
+// ============================================================
+// Sécurité : affichage du contenu envoyé par les utilisateurs
+// ============================================================
+
+/**
+ * Échappe un texte avant de l'insérer avec innerHTML.
+ * Sans ça, un message ou un post contenant du HTML (<img onerror=...>)
+ * serait exécuté chez tous ceux qui l'affichent.
+ */
+function echapper(texte) {
+    return String(texte ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}

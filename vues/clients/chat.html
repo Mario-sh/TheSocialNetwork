@@ -585,14 +585,14 @@
 
             if (result.success && result.conversations.length > 0) {
                 liste.innerHTML = result.conversations.map(c => {
-                    const initiale = c.prenom.charAt(0).toUpperCase();
+                    const initiale = echapper(c.prenom.charAt(0).toUpperCase());
                     const nonLus = c.non_lus > 0 ? `<span class="conv-unread">${c.non_lus}</span>` : '';
                     return `
-                <div class="conv-item" id="conv-${c.id}" onclick="ouvrirConversation(${c.id}, '${c.prenom}', '${c.nom}')">
+                <div class="conv-item" id="conv-${c.id}" data-prenom="${echapper(c.prenom)}" data-nom="${echapper(c.nom)}" onclick="ouvrirConversation(${Number(c.id)}, this.dataset.prenom, this.dataset.nom)">
                     <div class="conv-avatar">${initiale}</div>
                     <div class="conv-info">
-                        <div class="conv-name">${c.prenom} ${c.nom}</div>
-                        <div class="conv-last">${c.dernier_message || 'Commencer une conversation'}</div>
+                        <div class="conv-name">${echapper(c.prenom)} ${echapper(c.nom)}</div>
+                        <div class="conv-last">${echapper(c.dernier_message || 'Commencer une conversation')}</div>
                     </div>
                     ${nonLus}
                 </div>`;
@@ -614,12 +614,12 @@
 
             if (result.success && result.amis.length > 0) {
                 liste.innerHTML = result.amis.map(a => {
-                    const initiale = a.prenom.charAt(0).toUpperCase();
+                    const initiale = echapper(a.prenom.charAt(0).toUpperCase());
                     return `
-                <div class="conv-item" onclick="ouvrirConversation(${a.id}, '${a.prenom}', '${a.nom}')">
+                <div class="conv-item" data-prenom="${echapper(a.prenom)}" data-nom="${echapper(a.nom)}" onclick="ouvrirConversation(${Number(a.id)}, this.dataset.prenom, this.dataset.nom)">
                     <div class="conv-avatar">${initiale}</div>
                     <div class="conv-info">
-                        <div class="conv-name">${a.prenom} ${a.nom}</div>
+                        <div class="conv-name">${echapper(a.prenom)} ${echapper(a.nom)}</div>
                         <div class="conv-last">Envoyer un message</div>
                     </div>
                 </div>`;
@@ -627,6 +627,11 @@
             } else {
                 liste.innerHTML = '<div style="padding:20px;text-align:center;color:#8A8D91;font-size:13px">Aucun ami trouvé.</div>';
             }
+        }
+
+        // Même seuil que le @media (max-width: 600px) de la page
+        function estMobile() {
+            return window.matchMedia('(max-width: 600px)').matches;
         }
 
         // ── Ouvrir une conversation ───────────────────────────────
@@ -681,10 +686,10 @@
 
                 zone.innerHTML = result.messages.map(m => {
                     const estMoi = m.expediteur_id === user.id;
-                    const initiale = m.prenom.charAt(0).toUpperCase();
+                    const initiale = echapper(m.prenom.charAt(0).toUpperCase());
                     const contenu = m.image
-                        ? `<img src="../../${m.image}" class="msg-image" alt="image">`
-                        : m.contenu;
+                        ? `<img src="../../${echapper(m.image)}" class="msg-image" alt="image">`
+                        : echapper(m.contenu);
 
                     return `
                 <div class="message-row ${estMoi ? 'moi' : 'autre'}">

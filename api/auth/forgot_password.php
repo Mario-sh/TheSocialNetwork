@@ -46,8 +46,9 @@ if (!$user) {
 $token_reset = bin2hex(random_bytes(32));
 
 // ── Étape 5 : Stocker le token en BDD ────────────────────────
-$stmt = $pdo->prepare("UPDATE utilisateurs SET token_reset = ? WHERE id = ?");
-$stmt->execute([$token_reset, $user['id']]);
+// On stocke l'empreinte du jeton et sa date d'expiration : le lien vaut 1 heure, comme annoncé dans l'email
+$stmt = $pdo->prepare("UPDATE utilisateurs SET token_reset = ?, token_reset_expire = DATE_ADD(NOW(), INTERVAL 1 HOUR) WHERE id = ?");
+$stmt->execute([hash('sha256', $token_reset), $user['id']]);
 
 // ── Étape 6 : Construire le lien de réinitialisation ─────────
 $lien_reset = BASE_URL . '/vues/clients/reset_password.html?token=' . $token_reset;
